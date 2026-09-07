@@ -75,7 +75,7 @@ const seedDatabase = async () => {
         description: 'Immersive sound quality with active noise cancellation and a comfortable, ergonomic build.',
         price: 24999.00,
         stock: 25,
-        imageUrl: 'https://picsum.photos/400/400?random=1',
+        imageUrl: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80',
         categoryId: catMap['Electronics'],
         isActive: true
       },
@@ -84,7 +84,7 @@ const seedDatabase = async () => {
         description: 'Vibrant colors and true-to-life details with built-in voice assistant smart triggers.',
         price: 39999.00,
         stock: 12,
-        imageUrl: 'https://picsum.photos/400/400?random=2',
+        imageUrl: 'https://images.unsplash.com/photo-1593784991095-a205069470b6?w=800&auto=format&fit=crop&q=80',
         categoryId: catMap['Electronics'],
         isActive: true
       },
@@ -93,7 +93,7 @@ const seedDatabase = async () => {
         description: 'Tactile gaming switches with multi-device Bluetooth pairings and per-key RGB backlights.',
         price: 8499.00,
         stock: 45,
-        imageUrl: 'https://picsum.photos/400/400?random=3',
+        imageUrl: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800&auto=format&fit=crop&q=80',
         categoryId: catMap['Electronics'],
         isActive: true
       },
@@ -102,7 +102,7 @@ const seedDatabase = async () => {
         description: 'Precision gaming sensor with side macros, adjustable weights, and hand contour wraps.',
         price: 3299.00,
         stock: 80,
-        imageUrl: 'https://picsum.photos/400/400?random=4',
+        imageUrl: 'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=800&auto=format&fit=crop&q=80',
         categoryId: catMap['Electronics'],
         isActive: true
       },
@@ -113,7 +113,7 @@ const seedDatabase = async () => {
         description: 'Ultra-soft ring-spun cotton tee, pre-shrunk for maximum fit retention.',
         price: 999.00,
         stock: 100,
-        imageUrl: 'https://picsum.photos/400/400?random=5',
+        imageUrl: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800&auto=format&fit=crop&q=80',
         categoryId: catMap['Clothing'],
         isActive: true
       },
@@ -122,7 +122,7 @@ const seedDatabase = async () => {
         description: 'Classic five-pocket denim jeans with a hint of stretch for active daily flexibility.',
         price: 2499.00,
         stock: 65,
-        imageUrl: 'https://picsum.photos/400/400?random=6',
+        imageUrl: 'https://images.unsplash.com/photo-1542272604-780c36856d67?w=800&auto=format&fit=crop&q=80',
         categoryId: catMap['Clothing'],
         isActive: true
       },
@@ -131,7 +131,7 @@ const seedDatabase = async () => {
         description: 'Water-resistant outer shell with adjustable drawstrings, ideal for trail hiking.',
         price: 4999.00,
         stock: 35,
-        imageUrl: 'https://picsum.photos/400/400?random=7',
+        imageUrl: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800&auto=format&fit=crop&q=80',
         categoryId: catMap['Clothing'],
         isActive: true
       },
@@ -140,7 +140,7 @@ const seedDatabase = async () => {
         description: 'Shock-absorbent midsoles with light mesh support for runners.',
         price: 3899.00,
         stock: 40,
-        imageUrl: 'https://picsum.photos/400/400?random=8',
+        imageUrl: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop&q=80',
         categoryId: catMap['Clothing'],
         isActive: true
       },
@@ -151,7 +151,7 @@ const seedDatabase = async () => {
         description: 'Your journey to mastery. A timeless guide to coding architecture and soft skills.',
         price: 2899.00,
         stock: 30,
-        imageUrl: 'https://picsum.photos/400/400?random=9',
+        imageUrl: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?w=800&auto=format&fit=crop&q=80',
         categoryId: catMap['Books'],
         isActive: true
       },
@@ -160,7 +160,7 @@ const seedDatabase = async () => {
         description: 'The definitive text on algorithm design, data structures, and algorithmic complexity analysis.',
         price: 4299.00,
         stock: 15,
-        imageUrl: 'https://picsum.photos/400/400?random=10',
+        imageUrl: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=800&auto=format&fit=crop&q=80',
         categoryId: catMap['Books'],
         isActive: true
       },
@@ -169,7 +169,7 @@ const seedDatabase = async () => {
         description: 'A handbook of agile software craftsmanship. Teaches code refactoring structures.',
         price: 1999.00,
         stock: 50,
-        imageUrl: 'https://picsum.photos/400/400?random=11',
+        imageUrl: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800&auto=format&fit=crop&q=80',
         categoryId: catMap['Books'],
         isActive: true
       },
@@ -178,7 +178,7 @@ const seedDatabase = async () => {
         description: 'The big ideas behind reliable, scalable, and maintainable data storage patterns.',
         price: 3499.00,
         stock: 22,
-        imageUrl: 'https://picsum.photos/400/400?random=12',
+        imageUrl: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=800&auto=format&fit=crop&q=80',
         categoryId: catMap['Books'],
         isActive: true
       },
@@ -189,7 +189,7 @@ const seedDatabase = async () => {
         description: 'Fast boiling technology with automatic shutoff checks and cool-touch handle.',
         price: 1899.00,
         stock: 75,
-        imageUrl: 'https://picsum.photos/400/400?random=13',
+        imageUrl: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f6?w=800&auto=format&fit=crop&q=80',
         categoryId: catMap['Home & Kitchen'],
         isActive: true
       },
@@ -198,7 +198,7 @@ const seedDatabase = async () => {
         description: 'Pro extract blenders, ideal for crushing ice, nuts, and blending smoothies.',
         price: 5499.00,
         stock: 30,
-        imageUrl: 'https://picsum.photos/400/400?random=14',
+        imageUrl: 'https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=800&auto=format&fit=crop&q=80',
         categoryId: catMap['Home & Kitchen'],
         isActive: true
       },
@@ -207,7 +207,7 @@ const seedDatabase = async () => {
         description: '10-piece aluminum pans and pots featuring scratch-resistant coatings and helper lids.',
         price: 12999.00,
         stock: 18,
-        imageUrl: 'https://picsum.photos/400/400?random=15',
+        imageUrl: 'https://images.unsplash.com/photo-1584992236310-6edddc08acff?w=800&auto=format&fit=crop&q=80',
         categoryId: catMap['Home & Kitchen'],
         isActive: true
       },
@@ -216,7 +216,7 @@ const seedDatabase = async () => {
         description: 'Smart floor cleaning robot with collision sensors, home path maps, and auto charging docks.',
         price: 28999.00,
         stock: 9,
-        imageUrl: 'https://picsum.photos/400/400?random=16',
+        imageUrl: 'https://images.unsplash.com/photo-1558317374-067fb5f30001?w=800&auto=format&fit=crop&q=80',
         categoryId: catMap['Home & Kitchen'],
         isActive: true
       },
@@ -227,7 +227,7 @@ const seedDatabase = async () => {
         description: 'Super lightweight carbon graphite body offering explosive smashes and defensive swings.',
         price: 4500.00,
         stock: 55,
-        imageUrl: 'https://picsum.photos/400/400?random=17',
+        imageUrl: 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=800&auto=format&fit=crop&q=80',
         categoryId: catMap['Sports'],
         isActive: true
       },
@@ -236,7 +236,7 @@ const seedDatabase = async () => {
         description: 'Double-walled dome tent with built-in rainfly covers and quick-clip assembly sets.',
         price: 6800.00,
         stock: 25,
-        imageUrl: 'https://picsum.photos/400/400?random=18',
+        imageUrl: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=800&auto=format&fit=crop&q=80',
         categoryId: catMap['Sports'],
         isActive: true
       },
@@ -245,7 +245,7 @@ const seedDatabase = async () => {
         description: 'Robust balance ball for core strength building, comes with hand pump accessories.',
         price: 990.00,
         stock: 90,
-        imageUrl: 'https://picsum.photos/400/400?random=19',
+        imageUrl: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&auto=format&fit=crop&q=80',
         categoryId: catMap['Sports'],
         isActive: true
       },
@@ -254,7 +254,7 @@ const seedDatabase = async () => {
         description: 'Moisture-absorbent leather composite cover providing true grips on outdoor courts.',
         price: 2499.00,
         stock: 45,
-        imageUrl: 'https://picsum.photos/400/400?random=20',
+        imageUrl: 'https://images.unsplash.com/photo-1519861531473-9200262188bf?w=800&auto=format&fit=crop&q=80',
         categoryId: catMap['Sports'],
         isActive: true
       }

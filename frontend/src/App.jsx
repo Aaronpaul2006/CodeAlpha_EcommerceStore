@@ -8,6 +8,7 @@ import { CartProvider } from './context/CartContext';
 
 // Components
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 import ProtectedRoute from './components/common/ProtectedRoute';
 
 // Pages
@@ -37,7 +38,7 @@ function App() {
   return (
     <AuthProvider>
       <CartProvider>
-        <div className="min-h-screen flex flex-col bg-gray-50">
+        <div className="min-h-screen flex flex-col bg-[#faf8f5]">
           
           {/* Global Header Navigation */}
           <Navbar />
@@ -132,6 +133,9 @@ function App() {
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
+          
+          {/* Scandinavian Minimalist Footer */}
+          <Footer />
           
           {/* Toast Notification Container */}
           <Toaster 

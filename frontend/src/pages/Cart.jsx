@@ -5,8 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
 
 /**
- * Shopping Cart Page.
- * Displays item list with thumbnails, quantity buttons bounded by inventory stock, and checkout summary sheets.
+ * Scandinavian Minimalist Shopping Cart Page.
  */
 const Cart = () => {
   const { cart, loading: cartLoading, updateQuantity, removeFromCart, clearCart, cartTotal, cartCount } = useCart();
@@ -14,11 +13,15 @@ const Cart = () => {
   const navigate = useNavigate();
 
   const [updatingItemId, setUpdatingItemId] = useState(null);
+  const [promoCode, setPromoCode] = useState('');
+  const [discountPercent, setDiscountPercent] = useState(0);
+  const [promoApplied, setPromoApplied] = useState(false);
 
   const formatPrice = (price) => {
     return new Intl.NumberFormat('en-IN', {
       style: 'currency',
-      currency: 'INR'
+      currency: 'INR',
+      maximumFractionDigits: 0
     }).format(price);
   };
 
@@ -29,7 +32,7 @@ const Cart = () => {
     }
 
     if (newQty > stock) {
-      toast.error(`Cannot update. Only ${stock} units are available in stock.`);
+      toast.error(`Cannot update. Only ${stock} units available.`);
       return;
     }
 
@@ -48,7 +51,7 @@ const Cart = () => {
     setUpdatingItemId(itemId);
     try {
       await removeFromCart(itemId);
-      toast.error(`${productName} removed from cart.`);
+      toast.success(`${productName} removed.`);
     } catch (err) {
       console.error(err);
       toast.error('Failed to remove item.');
@@ -57,208 +60,257 @@ const Cart = () => {
     }
   };
 
+  const handleApplyPromo = (e) => {
+    e.preventDefault();
+    if (promoCode.trim().toUpperCase() === 'WELCOME10') {
+      setDiscountPercent(10);
+      setPromoApplied(true);
+      toast.success('Promo code WELCOME10 applied! 10% discount added.');
+    } else {
+      toast.error('Invalid promo code. Try "WELCOME10"');
+    }
+  };
+
   const handleCheckoutRedirect = () => {
     if (!isAuthenticated) {
-      toast.error('Please login to proceed to checkout.');
+      toast.error('Please sign in to complete checkout.');
       navigate('/login', { state: { from: { pathname: '/checkout' } } });
       return;
     }
     navigate('/checkout');
   };
 
-  // Render empty state if cart has no items
-  if (!cartLoading && (!cart.items || cart.items.length === 0)) {
-    return (
-      <div className="max-w-md mx-auto px-4 py-20 text-center">
-        {/* Shopping bag SVG illustration */}
-        <div className="w-20 h-20 bg-violet-50 text-violet-600 rounded-full flex items-center justify-center mx-auto mb-6">
-          <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-          </svg>
-        </div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Your Cart is Empty</h2>
-        <p className="text-gray-500 mb-8">Looks like you haven't added any products to your cart yet.</p>
-        <Link 
-          to="/products" 
-          className="inline-flex items-center px-6 py-3 border border-transparent text-sm font-semibold rounded-xl text-white bg-violet-600 hover:bg-violet-700 transition-all shadow-md hover:shadow-lg cursor-pointer"
-        >
-          Start Shopping
-        </Link>
-      </div>
-    );
-  }
-
   const backendBase = import.meta.env.VITE_API_URL 
     ? import.meta.env.VITE_API_URL.replace('/api/v1', '') 
     : 'http://localhost:3000';
 
-  return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <h1 className="text-3xl font-extrabold text-gray-950 mb-8">Shopping Cart</h1>
-      
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        
-        {/* Left Column: Items Listing */}
-        <div className="lg:col-span-8 space-y-4">
-          {cart.items.map((item) => {
-            const product = item.Product || {};
-            const imageUrl = product.imageUrl ? `${backendBase}${product.imageUrl}` : '';
-            const isItemUpdating = updatingItemId === item.id;
-            
-            return (
-              <div 
-                key={item.id} 
-                className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-5 bg-white border border-gray-100 rounded-2xl shadow-sm gap-4 hover:shadow-md transition-shadow"
-              >
-                {/* Product Detail Group */}
-                <div className="flex items-center gap-4 flex-grow w-full sm:w-auto">
-                  <div className="w-20 h-20 bg-neutral-50 border border-gray-100 rounded-xl overflow-hidden flex items-center justify-center flex-shrink-0 relative">
-                    {imageUrl ? (
-                      <img 
-                        src={imageUrl} 
-                        alt={product.name} 
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div className="w-full h-full bg-gradient-to-tr from-violet-100 to-indigo-50 flex items-center justify-center">
-                        <svg className="w-6 h-6 text-violet-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
-                      </div>
-                    )}
-                    {isItemUpdating && (
-                      <div className="absolute inset-0 bg-white/70 flex items-center justify-center backdrop-blur-[1px]">
-                        <svg className="animate-spin h-5 w-5 text-violet-600" fill="none" viewBox="0 0 24 24">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                        </svg>
-                      </div>
-                    )}
-                  </div>
-                  
-                  <div className="min-w-0 flex-grow">
-                    <Link 
-                      to={`/products/${product.id}`} 
-                      className="text-base font-bold text-gray-900 hover:text-violet-600 transition-colors line-clamp-1"
-                    >
-                      {product.name}
-                    </Link>
-                    <p className="text-xs text-gray-500 mt-0.5">
-                      Unit Price: {formatPrice(product.price)}
-                    </p>
-                  </div>
-                </div>
-                
-                {/* Controls and Price Subtotals */}
-                <div className="flex items-center justify-between w-full sm:w-auto gap-6 sm:gap-8 border-t sm:border-t-0 border-gray-100 pt-3 sm:pt-0">
-                  {/* Quantity Controls */}
-                  <div className="flex items-center border border-gray-300 rounded-xl bg-white shadow-sm overflow-hidden">
-                    <button 
-                      onClick={() => handleQtyChange(item.id, item.quantity, item.quantity - 1, product.stock)}
-                      disabled={isItemUpdating}
-                      className="px-3 py-1.5 text-gray-500 hover:text-violet-600 font-extrabold transition-colors disabled:opacity-30 cursor-pointer"
-                    >
-                      -
-                    </button>
-                    <span className="px-2 font-bold text-gray-800 text-sm select-none min-w-[1.5rem] text-center">
-                      {item.quantity}
-                    </span>
-                    <button 
-                      onClick={() => handleQtyChange(item.id, item.quantity, item.quantity + 1, product.stock)}
-                      disabled={isItemUpdating}
-                      className="px-3 py-1.5 text-gray-500 hover:text-violet-600 font-extrabold transition-colors disabled:opacity-30 cursor-pointer"
-                    >
-                      +
-                    </button>
-                  </div>
-                  
-                  {/* Line Total */}
-                  <span className="text-base font-extrabold text-gray-950 min-w-[5.5rem] text-right">
-                    {formatPrice(parseFloat(product.price) * item.quantity)}
-                  </span>
-                  
-                  {/* Remove Action */}
-                  <button 
-                    onClick={() => handleRemove(item.id, product.name)}
-                    disabled={isItemUpdating}
-                    className="text-rose-500 hover:text-rose-600 p-2 border border-transparent hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
-                    title="Remove item"
-                  >
-                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-          
-          {/* Footer controls */}
-          <div className="flex justify-between items-center pt-4">
-            <button 
-              onClick={clearCart} 
-              className="text-sm font-semibold text-rose-500 hover:text-rose-600 hover:bg-rose-50 px-3 py-2 rounded-xl transition-all cursor-pointer"
-            >
-              Clear Cart
-            </button>
-            <Link 
-              to="/products" 
-              className="text-sm font-semibold text-violet-600 hover:text-violet-700 transition-colors flex items-center gap-1.5"
-            >
-              &larr; Continue Shopping
-            </Link>
-          </div>
-        </div>
+  const calculateDiscount = () => {
+    return (cartTotal * discountPercent) / 100;
+  };
 
-        {/* Right Column: Sticky Summary */}
-        <div className="lg:col-span-4">
-          <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm sticky top-6 space-y-6">
-            <h2 className="text-lg font-bold text-gray-900 border-b border-gray-50 pb-3">Order Summary</h2>
+  const finalTotal = cartTotal - calculateDiscount();
+
+  const freeShippingThreshold = 1999;
+  const shippingProgress = Math.min(100, (cartTotal / freeShippingThreshold) * 100);
+
+  if (!cartLoading && (!cart.items || cart.items.length === 0)) {
+    return (
+      <div className="min-h-screen bg-[#faf8f5] flex items-center justify-center py-20">
+        <div className="max-w-md mx-auto px-4 text-center bg-white border border-slate-200/80 p-8 rounded-2xl shadow-xs">
+          <div className="w-16 h-16 bg-slate-100 text-slate-700 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span className="text-2xl">🛍️</span>
+          </div>
+          <h2 className="text-xl font-extrabold text-slate-900 mb-2 tracking-tight">Your Cart is Empty</h2>
+          <p className="text-xs text-slate-500 mb-6 leading-relaxed">
+            Discover our Scandinavian collection and add timeless minimalist items to your cart.
+          </p>
+          <Link 
+            to="/products" 
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition-all shadow-xs"
+          >
+            <span>Explore Shop Catalog</span>
+            <span>→</span>
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-[#faf8f5] text-slate-900 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div className="flex items-end justify-between mb-8 pb-4 border-b border-slate-200/80">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-emerald-700">Shopping Cart</span>
+            <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
+              Your Bag ({cartCount} {cartCount === 1 ? 'item' : 'items'})
+            </h1>
+          </div>
+          <button 
+            onClick={clearCart} 
+            className="text-xs font-bold text-slate-400 hover:text-rose-600 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+          >
+            Clear All
+          </button>
+        </div>
+        
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          {/* Cart Items List */}
+          <div className="lg:col-span-8 space-y-4">
             
-            <div className="space-y-4">
-              {/* Detailed items count */}
-              <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
-                {cart.items.map((item) => (
-                  <div key={item.id} className="flex justify-between text-xs text-gray-500">
-                    <span className="truncate max-w-[200px]">{item.Product?.name}</span>
-                    <span className="font-semibold text-gray-700">x{item.quantity}</span>
-                  </div>
-                ))}
+            {/* Free Shipping Meter */}
+            <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs mb-6">
+              <div className="flex justify-between items-center text-xs font-bold text-slate-700 mb-2">
+                <span>
+                  {shippingProgress >= 100 ? (
+                    <span className="text-emerald-700 font-extrabold">
+                      🌿 Unlocked FREE Carbon Neutral Express Shipping!
+                    </span>
+                  ) : (
+                    <span>
+                      Add <span className="text-slate-900">{formatPrice(freeShippingThreshold - cartTotal)}</span> more for FREE Express Shipping
+                    </span>
+                  )}
+                </span>
+                <span>{Math.round(shippingProgress)}%</span>
               </div>
-              <hr className="border-gray-50" />
-              
-              <div className="flex justify-between text-sm text-gray-600">
-                <span>Subtotal ({cartCount} items)</span>
-                <span className="font-bold text-gray-900">{formatPrice(cartTotal)}</span>
-              </div>
-              <div className="flex justify-between text-sm text-gray-600">
-                <span>Shipping</span>
-                <span className="font-bold text-green-600">Free</span>
-              </div>
-              <div className="border-t border-gray-100 pt-4 flex justify-between text-base font-extrabold text-gray-950">
-                <span>Total Amount</span>
-                <span className="text-violet-600 text-lg">{formatPrice(cartTotal)}</span>
+              <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-emerald-500 transition-all duration-500 rounded-full"
+                  style={{ width: `${shippingProgress}%` }}
+                ></div>
               </div>
             </div>
-            
-            <button 
-              onClick={handleCheckoutRedirect}
-              className="w-full inline-flex items-center justify-center px-6 py-3.5 border border-transparent text-sm font-bold rounded-xl text-white bg-violet-600 hover:bg-violet-700 transition-all shadow-md hover:shadow-lg cursor-pointer"
-            >
-              Proceed to Checkout
-            </button>
 
-            <div className="text-center">
+            {cart.items.map((item) => {
+              const product = item.Product || {};
+              const rawImg = product.imageUrl || '';
+              const imageUrl = rawImg.startsWith('http') 
+                ? rawImg 
+                : (rawImg ? `${backendBase}${rawImg}` : '');
+              const isItemUpdating = updatingItemId === item.id;
+              
+              return (
+                <div 
+                  key={item.id} 
+                  className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-5 bg-white border border-slate-200/80 rounded-2xl shadow-xs transition-all duration-200 gap-4"
+                >
+                  <div className="flex items-center gap-4 flex-grow w-full sm:w-auto">
+                    <div className="w-16 h-16 bg-slate-50 rounded-xl overflow-hidden flex items-center justify-center flex-shrink-0 border border-slate-100 p-1">
+                      {imageUrl ? (
+                        <img src={imageUrl} alt={product.name} className="w-full h-full object-cover rounded-md" />
+                      ) : (
+                        <span className="text-xl">🛍️</span>
+                      )}
+                    </div>
+                    
+                    <div className="min-w-0 flex-grow">
+                      <Link 
+                        to={`/products/${product.id}`} 
+                        className="text-sm font-bold text-slate-900 hover:text-emerald-700 transition-colors line-clamp-1"
+                      >
+                        {product.name}
+                      </Link>
+                      <p className="text-xs text-slate-400 mt-0.5 font-normal">
+                        Unit Price: {formatPrice(product.price)}
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center justify-between w-full sm:w-auto gap-6 border-t sm:border-t-0 border-slate-100 pt-3 sm:pt-0">
+                    {/* Stepper */}
+                    <div className="flex items-center border border-slate-200 rounded-xl bg-slate-50 overflow-hidden">
+                      <button 
+                        onClick={() => handleQtyChange(item.id, item.quantity, item.quantity - 1, product.stock)}
+                        disabled={isItemUpdating}
+                        className="w-8 h-8 flex items-center justify-center text-slate-600 hover:bg-slate-200/80 font-bold text-xs transition-colors disabled:opacity-30 cursor-pointer"
+                      >
+                        -
+                      </button>
+                      <span className="w-8 text-center text-xs font-bold text-slate-800 select-none">
+                        {item.quantity}
+                      </span>
+                      <button 
+                        onClick={() => handleQtyChange(item.id, item.quantity, item.quantity + 1, product.stock)}
+                        disabled={isItemUpdating}
+                        className="w-8 h-8 flex items-center justify-center text-slate-600 hover:bg-slate-200/80 font-bold text-xs transition-colors disabled:opacity-30 cursor-pointer"
+                      >
+                        +
+                      </button>
+                    </div>
+                    
+                    <span className="text-sm font-extrabold text-slate-900 min-w-[5rem] text-right">
+                      {formatPrice(parseFloat(product.price) * item.quantity)}
+                    </span>
+                    
+                    <button 
+                      onClick={() => handleRemove(item.id, product.name)}
+                      disabled={isItemUpdating}
+                      className="text-slate-400 hover:text-rose-600 p-1 rounded-lg transition-colors cursor-pointer"
+                      title="Remove item"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+            
+            <div className="pt-2">
               <Link 
                 to="/products" 
-                className="text-xs font-semibold text-gray-500 hover:text-violet-600 transition-colors"
+                className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors"
               >
-                Or Continue Shopping
+                <span>← Continue Browsing Catalog</span>
               </Link>
             </div>
           </div>
+
+          {/* Order Summary Sidebar */}
+          <div className="lg:col-span-4">
+            <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs sticky top-24 space-y-6">
+              <h2 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-3">Order Summary</h2>
+              
+              {/* Promo Code Form */}
+              <form onSubmit={handleApplyPromo} className="flex gap-2">
+                <input
+                  type="text"
+                  placeholder="Promo (WELCOME10)"
+                  value={promoCode}
+                  onChange={(e) => setPromoCode(e.target.value)}
+                  disabled={promoApplied}
+                  className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium uppercase focus:bg-white focus:outline-none focus:border-emerald-500 transition-colors disabled:opacity-60"
+                />
+                <button
+                  type="submit"
+                  disabled={promoApplied || !promoCode.trim()}
+                  className="px-4 py-2 bg-slate-900 text-white text-xs font-bold rounded-xl disabled:opacity-40 hover:bg-slate-800 transition-colors cursor-pointer"
+                >
+                  {promoApplied ? 'Applied' : 'Apply'}
+                </button>
+              </form>
+
+              <div className="space-y-3 pt-2 text-xs font-normal text-slate-600">
+                <div className="flex justify-between">
+                  <span>Subtotal ({cartCount} items)</span>
+                  <span className="font-bold text-slate-900">{formatPrice(cartTotal)}</span>
+                </div>
+
+                {promoApplied && (
+                  <div className="flex justify-between text-emerald-700 font-bold">
+                    <span>Promo Discount</span>
+                    <span>-{formatPrice(calculateDiscount())}</span>
+                  </div>
+                )}
+
+                <div className="flex justify-between">
+                  <span>Shipping</span>
+                  <span className="font-bold text-emerald-700">FREE</span>
+                </div>
+
+                <div className="border-t border-slate-100 pt-4 flex justify-between items-baseline">
+                  <span className="text-sm font-bold text-slate-900">Total</span>
+                  <span className="text-xl font-extrabold text-slate-900">{formatPrice(finalTotal)}</span>
+                </div>
+              </div>
+              
+              <button 
+                onClick={handleCheckoutRedirect}
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-xs font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 shadow-xs transition-all cursor-pointer"
+              >
+                <span>Proceed to Checkout</span>
+                <span>→</span>
+              </button>
+
+              <p className="text-[11px] text-center text-slate-400 font-medium">
+                🔒 Guaranteed 256-bit encrypted checkout
+              </p>
+            </div>
+          </div>
+          
         </div>
-        
       </div>
     </div>
   );

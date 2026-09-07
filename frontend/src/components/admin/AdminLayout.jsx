@@ -3,8 +3,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 
 /**
- * AdminLayout wrapper component.
- * Renders fixed sidebar, responsive mobile menu drawer, title header bars, and content slots.
+ * Scandinavian Minimalist AdminLayout wrapper component.
  */
 const AdminLayout = ({ children, title }) => {
   const { user, logout } = useAuth();
@@ -12,26 +11,10 @@ const AdminLayout = ({ children, title }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const menuItems = [
-    { name: 'Dashboard', path: '/admin', icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z" />
-      </svg>
-    )},
-    { name: 'Products', path: '/admin/products', icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-      </svg>
-    )},
-    { name: 'Orders', path: '/admin/orders', icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-      </svg>
-    )},
-    { name: 'Users', path: '/admin/users', icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-      </svg>
-    )}
+    { name: 'Dashboard', path: '/admin', icon: '📊' },
+    { name: 'Products', path: '/admin/products', icon: '📦' },
+    { name: 'Orders', path: '/admin/orders', icon: '📑' },
+    { name: 'Users', path: '/admin/users', icon: '👥' }
   ];
 
   const handleLogout = () => {
@@ -43,29 +26,32 @@ const AdminLayout = ({ children, title }) => {
     <div className="flex flex-col h-full bg-slate-900 text-slate-300">
       {/* Brand Header */}
       <div className="p-6 border-b border-slate-800 flex items-center gap-3">
-        <div className="w-8 h-8 rounded-lg bg-violet-600 flex items-center justify-center text-white font-extrabold text-lg select-none">
-          S
+        <div className="w-8 h-8 rounded-lg bg-emerald-400 flex items-center justify-center text-slate-950 font-extrabold text-sm shadow-xs">
+          ⚡
         </div>
-        <span className="font-extrabold text-white text-base tracking-wide">ShopVibe Admin</span>
+        <div>
+          <span className="font-extrabold text-white text-base tracking-tight block leading-none">ShopWave</span>
+          <span className="text-[9px] uppercase tracking-widest text-slate-400 font-bold">Admin Portal</span>
+        </div>
       </div>
 
       {/* Nav links */}
-      <nav className="flex-1 px-4 py-6 space-y-1.5">
+      <nav className="flex-1 px-3 py-6 space-y-1.5">
         {menuItems.map((item) => (
           <NavLink
             key={item.name}
             to={item.path}
             end={item.path === '/admin'}
             className={({ isActive }) => 
-              `flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold transition-all ${
+              `flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold transition-all ${
                 isActive 
-                  ? 'bg-violet-600 text-white shadow-md' 
-                  : 'hover:bg-slate-800 hover:text-white'
+                  ? 'bg-emerald-400 text-slate-950 shadow-xs' 
+                  : 'hover:bg-slate-800 hover:text-white text-slate-400'
               }`
             }
             onClick={() => setMobileOpen(false)}
           >
-            {item.icon}
+            <span className="text-base">{item.icon}</span>
             {item.name}
           </NavLink>
         ))}
@@ -75,11 +61,9 @@ const AdminLayout = ({ children, title }) => {
       <div className="p-4 border-t border-slate-800">
         <button
           onClick={handleLogout}
-          className="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold text-rose-400 hover:bg-rose-500/10 hover:text-rose-300 transition-all cursor-pointer"
+          className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold text-rose-400 hover:bg-rose-500/10 hover:text-rose-300 transition-all cursor-pointer"
         >
-          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-          </svg>
+          <span>🚪</span>
           Logout
         </button>
       </div>
@@ -87,19 +71,16 @@ const AdminLayout = ({ children, title }) => {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="min-h-screen bg-[#faf8f5] text-slate-900 flex">
       {/* 1. Desktop fixed sidebar */}
-      <aside className="hidden lg:block w-64 flex-shrink-0 border-r border-gray-200">
+      <aside className="hidden lg:block w-64 flex-shrink-0 border-r border-slate-800">
         <SidebarContent />
       </aside>
 
       {/* 2. Mobile sidebar drawer overlay */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
-          {/* Backdrop */}
-          <div className="fixed inset-0 bg-neutral-900/60" onClick={() => setMobileOpen(false)} />
-          
-          {/* Drawer sheet */}
+          <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs" onClick={() => setMobileOpen(false)} />
           <div className="relative w-64 max-w-xs flex-1 flex flex-col bg-slate-900">
             <SidebarContent />
           </div>
@@ -109,32 +90,31 @@ const AdminLayout = ({ children, title }) => {
       {/* 3. Main layout container */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Topbar headers */}
-        <header className="bg-white border-b border-gray-150 h-16 flex items-center justify-between px-6 sticky top-0 z-40">
+        <header className="bg-white border-b border-slate-200/80 h-16 flex items-center justify-between px-6 sticky top-0 z-40">
           <div className="flex items-center gap-4">
-            {/* Mobile menu trigger */}
             <button
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden p-1.5 text-gray-500 hover:bg-neutral-50 rounded-lg cursor-pointer"
+              className="lg:hidden p-1.5 text-slate-500 hover:bg-slate-100 rounded-lg cursor-pointer"
             >
-              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
+              ☰
             </button>
-            <h1 className="text-lg font-bold text-gray-900 select-none">{title}</h1>
+            <h1 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider">{title}</h1>
           </div>
 
           {/* Admin Credentials info */}
           <div className="flex items-center gap-3">
-            <span className="text-xs font-semibold text-gray-500 hidden sm:inline">Administrator</span>
-            <div className="h-8 w-8 rounded-full bg-violet-100 flex items-center justify-center text-violet-750 font-bold select-none text-sm border border-violet-200">
+            <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200/60 hidden sm:inline">
+              Administrator
+            </span>
+            <div className="h-8 w-8 rounded-full bg-slate-900 text-emerald-400 font-extrabold flex items-center justify-center text-xs">
               {user?.name?.[0]?.toUpperCase() || 'A'}
             </div>
-            <span className="text-sm font-bold text-gray-800">{user?.name}</span>
+            <span className="text-xs font-bold text-slate-900">{user?.name}</span>
           </div>
         </header>
 
-        {/* Content slots render */}
-        <main className="flex-grow p-6">
+        {/* Content slot */}
+        <main className="flex-grow p-6 sm:p-8">
           {children}
         </main>
       </div>
